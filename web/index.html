@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="starknet_counter">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Starknet Counter</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      background-color: #F3F4F6; /* Matches your App Scaffold Color */
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .starknet-logo {
+      width: 120px;
+      height: 120px;
+      margin-bottom: 20px;
+      /* The Blinking Animation */
+      animation: breathe 2s infinite ease-in-out;
+    }
+
+    /* Animation Keyframes */
+    @keyframes breathe {
+      0% { opacity: 0.4; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0.4; transform: scale(0.95); }
+    }
+
+    .loader-text {
+      font-family: sans-serif;
+      color: #6366F1; /* Your Indigo Theme Color */
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loading-indicator" class="loading-container">
+    <img 
+      src="https://www.starknet.io/wp-content/uploads/2024/04/sn_logo_banner.png" 
+      class="starknet-logo" 
+      alt="Starknet Logo"
+      onerror="this.style.display='none'" 
+    />
+    <div class="loader-text">INITIALIZING...</div>
+  </div>
+
+  <script src="flutter_bootstrap.js" async></script>
+
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAw965GvFqqUPeU5FwEgGIV9o_XctTrUV4",
+    authDomain: "starknetcounter.firebaseapp.com",
+    projectId: "starknetcounter",
+    storageBucket: "starknetcounter.firebasestorage.app",
+    messagingSenderId: "991404812341",
+    appId: "1:991404812341:web:0f7736a8a14961791e697c"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+</script>
+
+  <script>
+    setTimeout(function() {
+      var loader = document.getElementById('loading-indicator');
+      if (loader) {
+        console.warn("Taking too long... Force removing loader.");
+        loader.style.display = 'none';
+      }
+    }, 20000);
+  </script>
+
+</body>
+</html>
